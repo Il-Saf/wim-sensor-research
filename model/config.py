@@ -12,7 +12,6 @@ FOOTPRINTS = {
     "narrow_long": (0.20, 0.32),
 }
 
-
 @dataclass(frozen=True)
 class ModelConfig:
     mode: str = "road_only"                # road_only | buried_full | buried_segmented
@@ -33,6 +32,9 @@ class ModelConfig:
     h_asph_bot: float = 0.08
     h_base: float = 0.25
     h_subgrade: float = 0.62
+
+    E_sensor: float = 2.5e9
+    grout_scale: float = 1.0               # Множитель модуля упругости заливочного компаунда
 
     @property
     def footprint_dims(self) -> tuple[float, float]:
