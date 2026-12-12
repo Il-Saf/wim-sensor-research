@@ -149,6 +149,10 @@ def evaluate_plane_metrics(model, cfg: ModelConfig, run_dir: Path | None = None,
             res["Sx_segments_sum_N_per_m"] = round(seg_sum, 2)
             res["K_Sx_segments"] = round(seg_sum / Sx_ref, 5) if Sx_ref > 0 else 0.0
 
+        if cfg.mode in ("buried_full", "buried_segmented"):
+            from .sensor_avg import eval_sensor_avg
+            res.update(eval_sensor_avg(model, cfg))
+
         return res
     finally:
         if tmp_ctx is not None:

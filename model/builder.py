@@ -40,6 +40,9 @@ def build_comsol_model(client, cfg: ModelConfig, solve: bool = False, save_mph: 
 
     apply_physics_and_loads(jm, cfg)
     build_mesh(jm, cfg)
+    if cfg.mode in ("buried_full", "buried_segmented"):
+        from .sensor_avg import add_sensor_avg_operators
+        add_sensor_avg_operators(jm, cfg)
 
     std = jm.study().create("std1")
     std.create("stat", "Stationary")

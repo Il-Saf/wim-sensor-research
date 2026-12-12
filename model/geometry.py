@@ -51,8 +51,10 @@ def build_road_geometry(java_model, cfg: ModelConfig) -> None:
     eps = 1e-4
     sel_top = java_model.component("comp1").selection().create("sel_top", "Box")
     sel_top.set("entitydim", "2")
+    sel_top.set("condition", "allvertices")
     sel_top.set("zmin", str(-eps)); sel_top.set("zmax", str(eps))
 
     sel_bot = java_model.component("comp1").selection().create("sel_bot", "Box")
     sel_bot.set("entitydim", "2")
+    sel_bot.set("condition", "allvertices")
     sel_bot.set("zmin", str(-cfg.total_depth - eps)); sel_bot.set("zmax", str(-cfg.total_depth + eps))

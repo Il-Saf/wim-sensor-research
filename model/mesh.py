@@ -8,18 +8,21 @@ def build_mesh(java_model, cfg: ModelConfig) -> None:
     mesh = comp.mesh().create("mesh1")
     ft = mesh.create("ftet1", "FreeTet")
 
+    k = cfg.mesh_scale
+    fine = cfg.mesh_preset == "fine"
+
     size_top = ft.create("size_top", "Size")
     size_top.selection().geom("geom1", 2)
     size_top.selection().named("sel_top")
     size_top.set("custom", True); size_top.set("hmaxactive", True)
-    size_top.set("hmax", "0.010" if cfg.mesh_preset == "fine" else "0.015")
+    size_top.set("hmax", f"{(0.010 if fine else 0.015) * k:.6f}")
 
     if cfg.mode in ("buried_full", "buried_segmented"):
         size_g = ft.create("size_groove", "Size")
         size_g.selection().geom("geom1", 3)
         size_g.selection().named("geom1_blk_groove_dom")
         size_g.set("custom", True); size_g.set("hmaxactive", True)
-        size_g.set("hmax", "0.007" if cfg.mesh_preset == "fine" else "0.015")
+        size_g.set("hmax", f"{(0.007 if fine else 0.015) * k:.6f}")
 
         if cfg.mode == "buried_full":
             s_doms = ["geom1_blk_sensor_dom"]
@@ -30,6 +33,6 @@ def build_mesh(java_model, cfg: ModelConfig) -> None:
             sz.selection().geom("geom1", 3)
             sz.selection().named(dom)
             sz.set("custom", True); sz.set("hmaxactive", True)
-            sz.set("hmax", "0.0025" if cfg.mesh_preset == "fine" else "0.005")
+            sz.set("hmax", f"{(0.0025 if fine else 0.005) * k:.6f}")
 
     mesh.run()

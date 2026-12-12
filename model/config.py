@@ -24,17 +24,20 @@ class ModelConfig:
     x_wheel_m: float = 0.0                 # Поперечное смещение центра колеса, м
     z_eval_m: float = -0.019               # Глубина оценки напряжений (плоскость датчика), м
     mesh_preset: str = "base"              # base | fine
+    side_bc: str = "roller"                  # free | roller (боковые грани блока)
 
     # Геометрия расчётного блока дороги, м
-    road_length_x: float = 2.30
-    road_width_y: float = 1.20
+    road_length_x: float = 4.60
+    road_width_y: float = 3.60
     h_asph_top: float = 0.05
     h_asph_bot: float = 0.08
     h_base: float = 0.25
-    h_subgrade: float = 0.62
+    h_subgrade: float = 1.62
 
     E_sensor: float = 2.5e9
     grout_scale: float = 1.0               # Множитель модуля упругости заливочного компаунда
+    nu_grout: float = -1.0                 # <0: из модели PU200; иначе заданное значение
+    mesh_scale: float = 1.0                # множитель всех размеров hmax сетки
 
     @property
     def footprint_dims(self) -> tuple[float, float]:

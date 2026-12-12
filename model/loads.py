@@ -67,3 +67,16 @@ def apply_physics_and_loads(java_model, cfg: ModelConfig) -> None:
     bndl = solid.create("bndl1", "BoundaryLoad", 2)
     bndl.selection().named("sel_top")
     bndl.set("FperArea", ["0", "0", "-p_tire(x,y)"])
+
+    if getattr(cfg, "side_bc", "free") == "roller":
+        comp = java_model.component("comp1")
+        Lx2, Ly2 = cfg.road_length_x / 2.0, cfg.road_width_y / 2.0
+        eps = 1e-4
+        for tag, key, val in (("xm", "x", -Lx2), ("xp", "x", Lx2), ("ym", "y", -Ly2), ("yp", "y", Ly2)):
+            sel = comp.selection().create(f"sel_side_{tag}", "Box")
+            sel.set("entitydim", "2")
+            sel.set("condition", "allvertices")
+            sel.set(f"{key}min", str(val - eps))
+            sel.set(f"{key}max", str(val + eps))
+            roll = solid.create(f"roll_{tag}", "Roller", 2)
+            roll.selection().named(f"sel_side_{tag}")

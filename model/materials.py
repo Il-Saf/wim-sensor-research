@@ -72,6 +72,8 @@ def get_road_materials(cfg: ModelConfig) -> Dict[str, Dict[str, float]]:
     if cfg.mode in ("buried_full", "buried_segmented"):
         g = grout_pu200_props(cfg.T_C)
         g["E"] *= cfg.grout_scale
+        if cfg.nu_grout >= 0.0:
+            g["nu"] = cfg.nu_grout
         mats["grout"] = g
         mats["sensor"] = {"E": cfg.E_sensor, "nu": 0.34, "rho": 2600.0}
     return mats
